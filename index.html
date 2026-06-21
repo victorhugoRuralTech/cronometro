@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite de Casamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: transparent; /* Permite ver o fundo do Canva */
+            font-family: 'Abhaya Libre', serif;
+            color: #5C700C;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* Estrutura do Topo (Igual à Imagem) */
+        .header-texto {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .dia-grande {
+            font-size: 7.5rem; /* Deixa o número 11 em destaque gigante */
+            font-weight: 400;
+            line-height: 0.85;
+            margin-bottom: 10px;
+        }
+
+        .mes-ano {
+            font-size: 1.7rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 400;
+            margin-bottom: 40px; /* Espaço antes do cronômetro */
+        }
+
+        /* Estrutura do Cronômetro */
+        .titulo-cronometro {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .countdown-container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .time-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+        }
+
+        .number {
+            font-size: 3.2rem;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+            opacity: 0.7;
+        }
+
+        .separator {
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-texto">A realizar-se em:</div>
+    <div class="dia-grande">11</div>
+    <div class="mes-ano">de Julho de 2026</div>
+
+    <div class="titulo-cronometro">Faltam</div>
+
+    <div class="countdown-container">
+        <div class="time-section">
+            <span class="number" id="days">00</span>
+            <span class="label">Dias</span>
+        </div>
+        <div class="separator">:</div>
+        <div class="time-section">
+            <span class="number" id="hours">00</span>
+            <span class="label">Horas</span>
+        </div>
+        <div class="separator">:</div>
+        <div class="time-section">
+            <span class="number" id="minutes">00</span>
+            <span class="label">Minutos</span>
+        </div>
+        <div class="separator">:</div>
+        <div class="time-section">
+            <span class="number" id="seconds">00</span>
+            <span class="label">Segundos</span>
+        </div>
+    </div>
+
+    <script>
+        // Data alvo: 11/07/2026 às 16:00
+        const targetDate = new Date('2026-07-11T16:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.querySelector('.titulo-cronometro').style.display = 'none';
+                document.querySelector('.countdown-container').innerHTML = "<div class='mes-ano'>É hoje!</div>";
+                clearInterval(intervalId);
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+
+        const intervalId = setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
